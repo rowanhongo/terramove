@@ -17,13 +17,14 @@ export interface Service {
 export const SERVICES: Service[] = [
   {
     id: "group-trips",
-    title: "Group Trips & Hikes",
-    short: "Join one of our weekend trips or bring your own crew.",
+    title: "Group Trips, Hikes & Camping",
+    short: "Join a hike or camping weekend, or bring your own crew.",
     description:
       "Hikes, camping weekends, lake getaways and safari days. Join a scheduled trip and meet people on the way, or get us to plan one just for your friends, class, church or team.",
     examples: [
       "Sunrise hikes around Kigali",
       "Camping weekends in Nyungwe and beyond",
+      "Campsite bookings and camping gear rental",
       "Lake Kivu and Akagera trips",
       "Team retreats and school or club outings",
     ],
@@ -49,19 +50,19 @@ export const SERVICES: Service[] = [
   },
   {
     id: "stays",
-    title: "Stays, Camping & Logistics",
-    short: "Affordable places to stay, transport and gear, sorted for you.",
+    title: "Stays & Logistics",
+    short: "Affordable places to stay and transport, sorted for you.",
     description:
-      "Tell us where you're going and your budget. We'll find a place to sleep, arrange transport, rent out camping gear and handle the bookings so you just show up.",
+      "Tell us where you're going and your budget. We'll find a place to sleep, arrange transport and handle the bookings so you just show up.",
     examples: [
-      "Affordable guesthouses and stays",
-      "Campsites and camping gear rental",
+      "Affordable guesthouses, hotels and apartments",
+      "Accommodation for groups, retreats and events",
       "Airport pickups and transport between towns",
       "Park permits and activity bookings",
     ],
     goodFor: "Anyone who'd rather not spend a week on logistics",
     cta: "Sort my logistics",
-    image: img("photo-1478131143081-80f7f84ca84d", 1200, 900),
+    image: img("photo-1470770841072-f978cf4d019e", 1200, 900),
   },
 ];
 
