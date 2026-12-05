@@ -8,9 +8,9 @@
     <meta name="theme-color" content="#221A16" />
     <meta
       name="description"
-      content="TerraMove Tours Rwanda — gorilla treks, city tours, luxury stays, and seamless airport transfers, crafted by people who call Rwanda home."
+      content="TerraMove Tours Rwanda: group trips and hikes, camping weekends, certified guides and city tours, and affordable stays. Join an upcoming trip or ask us to plan yours."
     />
-    <title>TerraMove · Tours Rwanda — The Land of a Thousand Hills</title>
+    <title>TerraMove Tours · Group trips, hikes and city tours in Rwanda</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -19,6 +19,22 @@
     />
   </head>
   <body>
+    <!--
+      Netlify Forms detects forms at build time from static HTML, so the React
+      forms are mirrored here. Field names must match src/pages/trip.tsx and
+      src/pages/book.tsx. Submissions appear in the Netlify dashboard → Forms.
+    -->
+    <form name="trip-booking" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="trip" /><input name="waitlist" /><input name="name" />
+      <input name="phone" /><input name="email" /><input name="seats" />
+      <textarea name="notes"></textarea><input name="bot-field" />
+    </form>
+    <form name="trip-request" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="service" /><input name="service-choice" /><input name="date" />
+      <input name="group_size" /><textarea name="details"></textarea>
+      <input name="budget" /><input name="name" /><input name="phone" />
+      <input name="email" /><input name="bot-field" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
