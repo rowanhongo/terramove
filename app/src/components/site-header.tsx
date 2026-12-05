@@ -56,7 +56,7 @@ export function SiteHeader({ overHero = false, scrollRef }: SiteHeaderProps) {
     >
       <div className="container flex h-16 items-center justify-between gap-4 md:h-20">
         <Link to="/" aria-label="TerraMove home" className="shrink-0">
-          <Logo tone={solid ? "dark" : "light"} />
+          <Logo className="h-12 md:h-16" tone={solid ? "dark" : "light"} />
         </Link>
 
         {!isMobile && (
@@ -105,7 +105,7 @@ export function SiteHeader({ overHero = false, scrollRef }: SiteHeaderProps) {
       <Sheet open={menuOpen} onOpenChange={setMenuOpen} label="Navigation menu">
         <div className="flex h-full flex-col px-6 pb-8 pt-7">
           <Link to="/">
-            <Logo />
+            <Logo className="h-14" />
           </Link>
           <nav className="mt-8 flex flex-col gap-1">
             {[{ label: "Home", to: "/" }, ...NAV_ITEMS].map((item) => (
