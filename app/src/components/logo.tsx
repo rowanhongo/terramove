@@ -1,54 +1,50 @@
 import { cn } from "@/lib/utils";
 
 interface LogoProps {
-  /** Use the light wordmark for dark backgrounds (footer / dark hero). */
-  tone?: "dark" | "light";
+  /** Height of the artwork as a Tailwind class (e.g. "h-14"); width follows. */
   className?: string;
+  /** Text colour: "dark" for light backgrounds, "light" for dark ones. */
+  tone?: "dark" | "light";
+  /** Show the "TerraMove Tours" name and tagline beside the artwork. */
+  withText?: boolean;
 }
 
-/** TerraMove logo: mountain glyph in a warm gradient tile + stacked wordmark. */
-export function Logo({ tone = "dark", className }: LogoProps) {
+/**
+ * TerraMove Tours logo: transparent cut-out of the official artwork
+ * (public/logo.webp, 410×360) with the company name and tagline beside it.
+ */
+export function Logo({ className, tone = "dark", withText = true }: LogoProps) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <span
-        aria-hidden
-        className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-gold via-brand to-brand-dark shadow-pill"
-      >
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 64 64"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M12 46 L27 21 L35 34 L40 26 L52 46 Z"
-            fill="#FFFFFF"
-            stroke="#FFFFFF"
-            strokeWidth="2.5"
-            strokeLinejoin="round"
-          />
-          <circle cx="27" cy="21" r="2.6" fill="hsl(var(--forest))" />
-        </svg>
-      </span>
-      <span className="flex flex-col leading-none">
-        <span
-          className={cn(
-            "font-display text-lg font-extrabold tracking-tight",
-            tone === "light" ? "text-white" : "text-ink"
-          )}
-        >
-          TerraMove<span className="text-brand">.</span>
+    <span className="inline-flex items-center gap-3">
+      <img
+        src="/logo.webp"
+        alt={withText ? "" : "TerraMove Tours"}
+        aria-hidden={withText || undefined}
+        width={410}
+        height={360}
+        className={cn("h-14 w-auto shrink-0 select-none", className)}
+        draggable={false}
+      />
+      {withText && (
+        <span className="flex flex-col leading-none">
+          <span
+            className={cn(
+              "font-display text-lg font-extrabold tracking-tight md:text-xl",
+              tone === "light" ? "text-white" : "text-ink"
+            )}
+          >
+            TerraMove <span className="text-brand">Tours</span>
+          </span>
+          <span
+            className={cn(
+              "mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] md:text-[11px]",
+              tone === "light" ? "text-gold" : "text-ink/60"
+            )}
+          >
+            Move.Explore.Experience
+          </span>
         </span>
-        <span
-          className={cn(
-            "text-[10px] font-semibold uppercase tracking-[0.22em]",
-            tone === "light" ? "text-white/60" : "text-ink/50"
-          )}
-        >
-          Tours Rwanda
-        </span>
-      </span>
+      )}
     </span>
   );
 }

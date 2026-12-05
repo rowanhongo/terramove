@@ -45,7 +45,7 @@ export function SiteFooter() {
       <div className="container relative py-14 md:py-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div className="max-w-sm">
-            <Logo tone="light" />
+            <Logo className="h-20" tone="light" />
             <p className="mt-5 text-sm leading-relaxed text-white/65">
               Group trips, hikes, camping, certified guides and affordable stays
               across Rwanda. Planned in Kigali by people who love getting out of it.
