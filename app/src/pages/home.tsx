@@ -1,34 +1,120 @@
 import { Link } from "react-router-dom";
+import { ArrowRight, Check, Instagram } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { Section } from "@/components/marketing/section";
+import { SectionHeading } from "@/components/marketing/section-heading";
 import { Hero } from "@/components/marketing/hero";
-import { DiscoverTabs } from "@/components/marketing/discover-tabs";
+import { TripCard } from "@/components/marketing/trip-card";
+import { Img } from "@/components/marketing/img";
+import { HowItWorks } from "@/components/marketing/how-it-works";
+import { WhatsAppIcon } from "@/components/icons/whatsapp";
 import { Button } from "@/components/ui/button";
+import { upcomingTrips } from "@/lib/trips";
+import { SERVICES } from "@/lib/services";
+import { SITE } from "@/lib/site";
 
 export default function HomePage() {
+  const trips = upcomingTrips().slice(0, 3);
+
   return (
     <AppShell overHero>
       <Hero />
 
-      {/* Adventures + Stays, one switchable section instead of two */}
-      <Section tone="white" className="section-y">
-        <DiscoverTabs />
+      {/* 1. Concrete, dated trips first: the fastest path to a booking. */}
+      <Section tone="cream" className="section-y">
+        <SectionHeading
+          eyebrow="Coming up"
+          title="Trips you can join"
+          accent="right now"
+          description="Pick a date, reserve your spot, and we'll message you with everything you need to know."
+          action={{ label: "See all trips", to: "/trips" }}
+        />
+        {trips.length > 0 ? (
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {trips.map((trip) => (
+              <TripCard key={trip.id} trip={trip} />
+            ))}
+          </div>
+        ) : (
+          <p className="mt-10 rounded-2xl bg-white p-8 text-center text-ink/60 shadow-card">
+            We're putting the next trips together.{" "}
+            <a href={SITE.whatsappCommunity} className="font-semibold text-brand">
+              Join the WhatsApp community
+            </a>{" "}
+            to hear first.
+          </p>
+        )}
       </Section>
 
-      {/* Closing CTA — light band, plain text, no decoration. */}
+      {/* 2. The three services, each with its own request button. */}
+      <Section tone="white" className="section-y">
+        <SectionHeading
+          eyebrow="What we do"
+          title="Don't see your date?"
+          accent="We'll plan it."
+          description="Here's what we can organise for you, your friends or your team."
+          action={{ label: "More about our services", to: "/services" }}
+        />
+        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          {SERVICES.map((s) => (
+            <article
+              key={s.id}
+              className="flex flex-col overflow-hidden rounded-2xl border border-ink/5 bg-cream"
+            >
+              <div className="aspect-[16/9] overflow-hidden">
+                <Img src={s.image} alt="" className="h-full w-full" />
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="font-display text-xl font-bold text-ink">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink/60">{s.short}</p>
+                <ul className="mt-4 space-y-2 text-sm text-ink/75">
+                  {s.examples.slice(0, 3).map((ex) => (
+                    <li key={ex} className="flex gap-2">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                      {ex}
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex-1" />
+                <Link
+                  to={`/book?service=${s.id}`}
+                  className="group mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-dark"
+                >
+                  {s.cta}
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      {/* 3. Take the mystery out of booking. */}
+      <HowItWorks />
+
+      {/* 4. Soft option for people who aren't ready to book yet. */}
       <Section tone="cream" className="section-y">
-        <div className="text-center">
-          <p className="eyebrow">Next Departure: This Saturday</p>
-          <h2 className="mx-auto mt-3 max-w-2xl font-display text-3xl font-bold leading-tight text-ink md:text-4xl">
-            Most trips start with three questions: when, how many, how far.
-            Let's start there.
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow">Not ready to book?</p>
+          <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-ink md:text-4xl">
+            Join the community and hear about new trips first.
           </h2>
+          <p className="mt-4 text-ink/60">
+            We post new dates, photos from past trips and the odd last-minute
+            spot in our WhatsApp group and on Instagram.
+          </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button asChild variant="primary" size="lg">
-              <Link to="/get-started">Plan my trip</Link>
+              <a href={SITE.whatsappCommunity} target="_blank" rel="noreferrer">
+                <WhatsAppIcon className="h-5 w-5" />
+                Join on WhatsApp
+              </a>
             </Button>
             <Button asChild variant="outline" size="lg">
-              <Link to="/adventures">Browse adventures</Link>
+              <a href={SITE.instagram} target="_blank" rel="noreferrer">
+                <Instagram className="h-5 w-5" />
+                Follow on Instagram
+              </a>
             </Button>
           </div>
         </div>

@@ -1,89 +1,78 @@
-import { Instagram, Linkedin, Map, PawPrint, Tent, Users } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, CalendarDays } from "lucide-react";
 import { VideoMontage } from "@/components/marketing/video-montage";
-import { SearchTrigger } from "@/components/marketing/search-trigger";
-import { TikTokIcon } from "@/components/icons/tiktok";
-import { WhatsAppIcon } from "@/components/icons/whatsapp";
+import { Button } from "@/components/ui/button";
+import { upcomingTrips, formatTripDates } from "@/lib/trips";
 
 const HERO_IMG =
   "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1920&h=1280&q=80";
 
-// One clip per adventure category, cross-fading on a loop so the hero
-// reads as a highlight reel of Rwanda's range instead of one scene.
+// Hills, water, city, wildlife: the range of what a weekend with us looks like.
 const HERO_CLIPS = [
-  { src: "https://assets.mixkit.co/videos/11146/11146-720.mp4", poster: HERO_IMG }, // wildlife
-  { src: "https://assets.mixkit.co/videos/102/102-720.mp4" }, // night market / city
-  { src: "https://assets.mixkit.co/videos/10990/10990-720.mp4" }, // waterfall / nature stay
-  { src: "https://assets.mixkit.co/videos/4028/4028-720.mp4" }, // rolling hills / group trek
-];
-
-const SERVICES = [
-  { label: "Gorilla Treks", Icon: PawPrint },
-  { label: "City Tours", Icon: Map },
-  { label: "Luxury Stays", Icon: Tent },
-  { label: "Group Trips", Icon: Users },
-];
-
-const SOCIALS = [
-  { label: "Instagram", href: "#", Icon: Instagram },
-  { label: "LinkedIn", href: "#", Icon: Linkedin },
-  { label: "TikTok", href: "#", Icon: TikTokIcon },
-  { label: "WhatsApp", href: "https://wa.me/250788000000", Icon: WhatsAppIcon },
+  { src: "https://assets.mixkit.co/videos/4028/4028-720.mp4", poster: HERO_IMG },
+  { src: "https://assets.mixkit.co/videos/10990/10990-720.mp4" },
+  { src: "https://assets.mixkit.co/videos/102/102-720.mp4" },
+  { src: "https://assets.mixkit.co/videos/11146/11146-720.mp4" },
 ];
 
 /**
- * Home hero: full-bleed crossfading video montage + dark gradient overlay,
- * plain eyebrow label, serif headline. The "Where in Rwanda" trigger
- * breaks from the centered text to float off to the side — an asymmetric
- * beat that keeps the hero from reading as flatly symmetric.
+ * Home hero. Two clear doors: join a trip that's already planned, or ask us
+ * to plan one. The next departure sits underneath so there's always a
+ * concrete, dated reason to click.
  */
 export function Hero() {
+  const next = upcomingTrips().find((t) => t.booked < t.capacity);
+
   return (
     <section className="relative flex min-h-svh flex-col overflow-hidden">
-      {/* Full-bleed background */}
       <div className="absolute inset-0 overflow-hidden">
         <VideoMontage clips={HERO_CLIPS} className="pointer-events-none" />
         <div className="absolute inset-0 scrim-t" />
+        <div className="absolute inset-0 bg-forest/30" />
       </div>
 
-      {/* Social rail: pinned to the right edge, vertically centered */}
-      <div className="absolute right-6 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-center gap-4 lg:right-10 md:flex">
-        <span className="h-10 w-px bg-white/25" />
-        {SOCIALS.map(({ label, href, Icon }) => (
-          <a
-            key={label}
-            href={href}
-            aria-label={label}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white/85 transition-colors hover:bg-white/20 hover:text-white"
-          >
-            <Icon className="h-[18px] w-[18px]" />
-          </a>
-        ))}
-        <span className="h-10 w-px bg-white/25" />
-      </div>
-
-      {/* Foreground */}
       <div className="container relative flex flex-1 flex-col items-center justify-center pb-20 pt-28 text-center md:pb-28 md:pt-36">
-        <p className="eyebrow-gold">Rwanda Tours, Since 2021</p>
+        <p className="eyebrow-gold">TerraMove Tours · Rwanda</p>
 
-        <h1 className="mt-5 max-w-4xl font-display text-5xl font-bold leading-[0.95] tracking-tight text-white sm:text-6xl md:text-7xl lg:text-[4.75rem]">
-          Rwanda, off the checklist.
+        <h1 className="mt-5 max-w-4xl font-display text-5xl font-bold leading-[0.98] tracking-tight text-white sm:text-6xl md:text-7xl">
+          See Rwanda with good company.
         </h1>
 
-        {/* Services as a plain editorial line instead of boxed chips */}
-        <p className="mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-sm font-medium text-white/80 sm:text-base">
-          {SERVICES.map(({ label, Icon }, i) => (
-            <span key={label} className="inline-flex items-center gap-1.5">
-              {i > 0 && <span className="text-white/30">·</span>}
-              <Icon className="h-4 w-4 text-gold" />
-              {label}
-            </span>
-          ))}
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+          Group hikes, camping weekends, guided city tours and affordable stays.
+          Join a trip we've already planned, or tell us what you have in mind
+          and we'll sort the rest.
         </p>
 
-        {/* Search trigger floats right, off-center from the text above */}
-        <div className="mt-12 flex w-full justify-center md:mt-14 md:justify-end">
-          <SearchTrigger />
+        <div className="mt-9 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
+          <Button asChild variant="primary" size="lg" className="w-full sm:w-auto">
+            <Link to="/trips">See upcoming trips</Link>
+          </Button>
+          <Button
+            asChild
+            variant="secondary"
+            size="lg"
+            className="w-full sm:w-auto"
+          >
+            <Link to="/book">Plan a private trip</Link>
+          </Button>
         </div>
+
+        {next && (
+          <Link
+            to={`/trips/${next.id}`}
+            className="group mt-10 inline-flex max-w-full items-center gap-3 rounded-full border border-white/20 bg-white/10 py-2 pl-3 pr-4 text-left text-sm text-white backdrop-blur-md transition-colors hover:bg-white/20"
+          >
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold text-forest">
+              <CalendarDays className="h-4 w-4" />
+            </span>
+            <span className="min-w-0 truncate">
+              <span className="text-white/70">Next up · {formatTripDates(next)}: </span>
+              <span className="font-semibold">{next.title}</span>
+            </span>
+            <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        )}
       </div>
     </section>
   );
