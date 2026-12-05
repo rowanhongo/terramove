@@ -20,7 +20,7 @@ export default function GalleryPage() {
   const photos = useMemo(
     () =>
       (active ? [active] : ALBUMS).flatMap((a) =>
-        a.photos.map((p) => ({ ...p, album: `${a.title} · ${a.when}` }))
+        a.photos.map((p) => ({ ...p, album: a.when ? `${a.title} · ${a.when}` : a.title }))
       ),
     [active]
   );
@@ -51,7 +51,7 @@ export default function GalleryPage() {
 
         {active && (
           <p className="mb-6 text-ink/60">
-            {active.location} · {active.when} · {active.photos.length} photos
+            {[active.location, active.when, `${active.photos.length} photos`].filter(Boolean).join(" · ")}
           </p>
         )}
 
