@@ -94,7 +94,7 @@ export const TRIPS: Trip[] = [
       "The memorial, Kimironko market, a local lunch, the art galleries and Nyamirambo's evening buzz, with a certified guide who knows the stories behind each stop.",
     included: ["Certified guide", "Lunch", "Moto or car between stops"],
     bring: ["Cash for the market", "Comfortable shoes"],
-    image: img("photo-1523805009345-7448845a9e53", 1200, 800),
+    image: img("photo-1579518874869-1ad294d2596f", 1200, 800),
   },
   {
     id: "akagera-day-safari",
