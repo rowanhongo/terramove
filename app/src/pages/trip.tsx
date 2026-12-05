@@ -13,6 +13,8 @@ import { AppShell } from "@/components/app-shell";
 import { Section } from "@/components/marketing/section";
 import { Img } from "@/components/marketing/img";
 import { RequestSent } from "@/components/marketing/request-sent";
+import { tripWhatsappMessage } from "@/components/marketing/trip-card";
+import { WhatsAppIcon } from "@/components/icons/whatsapp";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -26,7 +28,7 @@ import {
   upcomingTrips,
   type Trip,
 } from "@/lib/trips";
-import { SITE } from "@/lib/site";
+import { SITE, whatsappLink } from "@/lib/site";
 import { formValues, submitForm } from "@/lib/submit";
 import NotFoundPage from "@/pages/not-found";
 
@@ -168,6 +170,7 @@ function BookingBox({ trip }: { trip: Trip }) {
   }
 
   const maxSeats = full ? 6 : Math.min(left, 10);
+  const wa = whatsappLink(tripWhatsappMessage(trip));
 
   return (
     <form
@@ -265,6 +268,20 @@ function BookingBox({ trip }: { trip: Trip }) {
       <p className="mt-3 text-center text-xs text-ink/50">
         Nothing to pay yet. We'll confirm with you first.
       </p>
+      {wa && (
+        <div className="mt-5 border-t border-ink/5 pt-5 text-center">
+          <p className="text-sm text-ink/60">Rather text than fill in a form?</p>
+          <a
+            href={wa}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 text-sm font-semibold text-white transition-[filter] hover:brightness-95"
+          >
+            <WhatsAppIcon className="h-5 w-5" />
+            Book on WhatsApp
+          </a>
+        </div>
+      )}
     </form>
   );
 }

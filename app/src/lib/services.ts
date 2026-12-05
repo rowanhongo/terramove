@@ -45,7 +45,7 @@ export const SERVICES: Service[] = [
     ],
     goodFor: "Visitors, families, conference guests, first-timers",
     cta: "Book a guide",
-    image: img("photo-1523805009345-7448845a9e53", 1200, 900),
+    image: img("photo-1579518874869-1ad294d2596f", 1200, 900),
   },
   {
     id: "stays",
