@@ -129,7 +129,7 @@ export const TRIPS: Trip[] = [
       "Slow weekend by the lake: a boat ride to the islands, a swim, games on the beach and a shared guesthouse. Come with friends or come alone and leave with some.",
     included: ["Return transport", "One night's accommodation", "Boat trip", "Dinner and breakfast"],
     bring: ["Swimwear", "Something warm for the evening"],
-    image: img("photo-1502680390469-be75c86b636f", 1200, 800),
+    image: img("photo-1470770841072-f978cf4d019e", 1200, 800),
   },
 ];
 

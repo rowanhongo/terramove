@@ -12,6 +12,13 @@ import { Button } from "@/components/ui/button";
 import { upcomingTrips } from "@/lib/trips";
 import { SERVICES } from "@/lib/services";
 import { SITE } from "@/lib/site";
+import { ALBUMS } from "@/lib/gallery";
+import { cn } from "@/lib/utils";
+
+// First photo of each album (plus one extra) for the home page strip.
+const highlights = ALBUMS.flatMap((a, ai) =>
+  a.photos.slice(0, ai === 0 ? 2 : 1).map((p) => ({ ...p, albumId: a.id, albumTitle: a.title }))
+).slice(0, 5);
 
 export default function HomePage() {
   const trips = upcomingTrips().slice(0, 3);
@@ -92,7 +99,46 @@ export default function HomePage() {
       {/* 3. Take the mystery out of booking. */}
       <HowItWorks />
 
-      {/* 4. Soft option for people who aren't ready to book yet. */}
+      {/* 4. Proof it happens: real moments from past trips. */}
+      <Section tone="white" className="section-y">
+        <SectionHeading
+          eyebrow="From past trips"
+          title="This could be"
+          accent="your weekend"
+          description="A few moments from trips we've already run."
+          action={{ label: "Open the gallery", to: "/gallery" }}
+        />
+        <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+          {highlights.map((p, i) => (
+            <Link
+              key={p.src}
+              to={`/gallery?album=${p.albumId}`}
+              className={cn(
+                "group relative overflow-hidden rounded-xl",
+                i === 0 && "col-span-2 row-span-2"
+              )}
+            >
+              <Img
+                src={p.src}
+                alt={p.caption}
+                className="aspect-square h-full w-full transition-transform duration-500 group-hover:scale-105"
+              />
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3 text-xs font-semibold text-white md:text-sm">
+                {p.albumTitle}
+              </span>
+            </Link>
+          ))}
+        </div>
+        <p className="mt-6 text-sm text-ink/60">
+          Been on one of these?{" "}
+          <Link to="/feedback" className="font-semibold text-brand hover:text-brand-dark">
+            Tell us how it went
+          </Link>
+          .
+        </p>
+      </Section>
+
+      {/* 5. Soft option for people who aren't ready to book yet. */}
       <Section tone="cream" className="section-y">
         <div className="mx-auto max-w-2xl text-center">
           <p className="eyebrow">Not ready to book?</p>

@@ -9,7 +9,7 @@ import { SITE, telLink, whatsappLink } from "@/lib/site";
 const BACKDROP = [
   { src: img("photo-1551632811-561732d1e306", 700, 900), alt: "" },
   { src: img("photo-1504280390367-361c6d9f38f4", 700, 900), alt: "" },
-  { src: img("photo-1502680390469-be75c86b636f", 700, 900), alt: "" },
+  { src: img("photo-1470770841072-f978cf4d019e", 700, 900), alt: "" },
 ];
 
 const COLUMNS = [
@@ -25,6 +25,8 @@ const COLUMNS = [
     title: "TerraMove",
     links: [
       { label: "What we do", to: "/services" },
+      { label: "Gallery", to: "/gallery" },
+      { label: "Leave feedback", to: "/feedback" },
       { label: "About us", to: "/about" },
     ],
   },
