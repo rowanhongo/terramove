@@ -93,7 +93,7 @@ export default function FeedbackPage() {
                   </option>
                   {ALBUMS.map((a) => (
                     <option key={a.id} value={a.id}>
-                      {a.title} ({a.when})
+                      {a.when ? `${a.title} (${a.when})` : a.title}
                     </option>
                   ))}
                   <option value="Another trip">Another trip</option>
