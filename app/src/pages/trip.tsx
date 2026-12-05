@@ -234,7 +234,7 @@ function BookingBox({ trip }: { trip: Trip }) {
             id="b-notes"
             name="notes"
             rows={3}
-            placeholder="Dietary needs, health conditions, need to rent gear…"
+            placeholder="Dietary needs, health conditions, anything else…"
           />
         </Field>
       </div>

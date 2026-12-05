@@ -39,7 +39,7 @@ export function Hero() {
         </h1>
 
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-          Group hikes, camping weekends, guided city tours and affordable stays.
+          Group hikes, camping, lake trips, guided city tours and affordable stays.
           Join a trip we've already planned, or tell us what you have in mind
           and we'll sort the rest.
         </p>
