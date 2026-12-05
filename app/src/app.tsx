@@ -6,6 +6,8 @@ import TripPage from "@/pages/trip";
 import ServicesPage from "@/pages/services";
 import BookPage from "@/pages/book";
 import AboutPage from "@/pages/about";
+import GalleryPage from "@/pages/gallery";
+import FeedbackPage from "@/pages/feedback";
 import NotFoundPage from "@/pages/not-found";
 
 /** Scroll to top on every route change (mobile scrolls an inner container). */
@@ -47,6 +49,8 @@ export default function App() {
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/book" element={<BookPage />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/gallery" element={<GalleryPage />} />
+        <Route path="/feedback" element={<FeedbackPage />} />
         {Object.entries(REDIRECTS).map(([from, to]) => (
           <Route key={from} path={from} element={<Navigate to={to} replace />} />
         ))}

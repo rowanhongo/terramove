@@ -6,7 +6,7 @@
  *
  * In local dev there is no Netlify, so submissions are logged and succeed.
  */
-export type FormName = "trip-booking" | "trip-request";
+export type FormName = "trip-booking" | "trip-request" | "trip-feedback";
 
 export async function submitForm(
   name: FormName,
