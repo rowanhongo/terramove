@@ -3,8 +3,8 @@ import { img } from "@/lib/content";
 /**
  * Highlights from past trips, shown on /gallery. Each album is one trip.
  *
- * PLACEHOLDER PHOTOS: the album names follow the Instagram highlights, but
- * the images are stock photos. Replace them with your own before launch:
+ * Nyungwe and Lake Kivu use real trip photos (via own()). The other albums
+ * still use stock photos (via photo()). Replace them with your own before launch:
  * drop files in app/public/gallery/<album-id>/ and use paths like
  * "/gallery/lake-kivu-karongi/boat.jpg" for `src`.
  */
@@ -33,15 +33,31 @@ const photo = (id: string, caption: string, shape: "wide" | "tall" = "wide"): Ga
   shape,
 });
 
+/** A real trip photo from app/public/gallery/<album>/<file>. */
+const own = (album: string, file: string, caption: string, shape: "wide" | "tall" = "wide"): GalleryPhoto => ({
+  src: `/gallery/${album}/${file}`,
+  caption,
+  shape,
+});
+
 export const ALBUMS: Album[] = [
   {
     id: "nyungwe-national-park",
     title: "Nyungwe National Park",
     location: "Nyungwe National Park",
     photos: [
-      photo("photo-1441974231531-c6227db76b6e", "Into the rainforest", "tall"),
-      photo("photo-1501555088652-021faa106b9b", "Almost at the top"),
-      photo("photo-1464822759023-fed622ff2c3b", "Worth every step"),
+      own("nyungwe-national-park", "06.webp", "Helmets on, ready for the canopy"),
+      own("nyungwe-national-park", "04.webp", "The crew at the Uwinka visitor centre"),
+      own("nyungwe-national-park", "02.webp", "Tea fields on the drive in", "tall"),
+      own("nyungwe-national-park", "05.webp", "First stop selfies"),
+      own("nyungwe-national-park", "03.webp", "Endless rainforest from the overlook", "tall"),
+      own("nyungwe-national-park", "08.webp", "Waiting our turn on the platform", "tall"),
+      own("nyungwe-national-park", "07.webp", "Harnessed up and grinning"),
+      own("nyungwe-national-park", "09.webp", "Above the treetops", "tall"),
+      own("nyungwe-national-park", "10.webp", "And off we go", "tall"),
+      own("nyungwe-national-park", "11.webp", "Deep green in every direction", "tall"),
+      own("nyungwe-national-park", "12.webp", "The waterfall at the end of the trail", "tall"),
+      own("nyungwe-national-park", "01.webp", "Our ride for the weekend", "tall"),
     ],
   },
   {
@@ -49,9 +65,16 @@ export const ALBUMS: Album[] = [
     title: "Lake Kivu",
     location: "Karongi",
     photos: [
-      photo("photo-1470770841072-f978cf4d019e", "Our base for the weekend"),
-      photo("photo-1533240332313-0db49b459ad6", "Quiet moment at the viewpoint"),
-      photo("photo-1439066615861-d1af74d74000", "Still water in the morning"),
+      own("lake-kivu-karongi", "02.webp", "The whole group at the viewpoint"),
+      own("lake-kivu-karongi", "01.webp", "Out on the lake", "tall"),
+      own("lake-kivu-karongi", "04.webp", "Boats lined up and waiting"),
+      own("lake-kivu-karongi", "03.webp", "The hills on the road to Karongi", "tall"),
+      own("lake-kivu-karongi", "05.webp", "Life jackets on, island-bound"),
+      own("lake-kivu-karongi", "06.webp", "Roadside stop, big smiles", "tall"),
+      own("lake-kivu-karongi", "08.webp", "Front seat on the water", "tall"),
+      own("lake-kivu-karongi", "07.webp", "Bike ride along the lakeside road", "tall"),
+      own("lake-kivu-karongi", "10.webp", "Swimmers out by the islands", "tall"),
+      own("lake-kivu-karongi", "09.webp", "Lunch break", "tall"),
     ],
   },
   {
@@ -91,6 +114,16 @@ export const ALBUMS: Album[] = [
     photos: [
       photo("photo-1500534314209-a25ddb2bd429", "Views toward the volcanoes", "tall"),
       photo("photo-1501555088652-021faa106b9b", "Green hills of Musanze"),
+    ],
+  },
+  {
+    id: "mountain-hikes",
+    title: "Mountain Hikes",
+    location: "Rwanda",
+    photos: [
+      photo("photo-1551632811-561732d1e306", "On the way up", "tall"),
+      photo("photo-1501555088652-021faa106b9b", "Almost at the top"),
+      photo("photo-1464822759023-fed622ff2c3b", "Worth every step"),
     ],
   },
 ];
