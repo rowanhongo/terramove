@@ -22,7 +22,7 @@ const VALUES = [
   },
   {
     title: "We sort the boring bits",
-    body: "Transport, permits, stays, gear. You shouldn't have to spend a week on logistics to enjoy one weekend.",
+    body: "Transport, permits, stays, meals. You shouldn't have to spend a week on logistics to enjoy one weekend.",
   },
 ];
 
@@ -47,13 +47,14 @@ export default function AboutPage() {
               <span className="text-brand">"where are we going next?"</span>
             </h2>
             <p className="mt-5 leading-relaxed text-ink/65">
-              Rwanda has volcanoes, rainforest, a huge lake and a capital full of
+              Rwanda has volcanoes, rainforest, lakes everywhere you look and a capital full of
               stories, all a few hours apart. Most people living here still
               haven't seen half of it, because organising a trip is a hassle.
             </p>
             <p className="mt-4 leading-relaxed text-ink/65">
               So we started organising them. Today we run regular group hikes
-              and camping weekends, connect visitors with certified guides, and
+              camping in and outside Kigali and trips to lakes all over the country,
+              connect visitors with all-purpose certified guides, and
               take care of stays and transport for anyone who asks. Same idea as
               day one: make it easy to go, and make sure it's fun when you get
               there.

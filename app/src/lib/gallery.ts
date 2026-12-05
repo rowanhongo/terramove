@@ -38,7 +38,7 @@ export const ALBUMS: Album[] = [
     id: "we-go-camping",
     title: "We Go Camping",
     when: "November 2026",
-    location: "Nyungwe",
+    location: "Lake Muhazi",
     photos: [
       photo("photo-1475483768296-6163e08872a1", "Stories around the fire on night one"),
       photo("photo-1517824806704-9040b037703b", "No city lights, just the Milky Way", "tall"),
@@ -49,14 +49,15 @@ export const ALBUMS: Album[] = [
     ],
   },
   {
-    id: "nyungwe-canopy-hike",
-    title: "Nyungwe Canopy Walk & Hike",
+    id: "twin-lakes-trip",
+    title: "Twin Lakes: Burera & Ruhondo",
     when: "November 2026",
-    location: "Nyungwe National Park",
+    location: "Lakes Burera and Ruhondo, Musanze",
     photos: [
-      photo("photo-1441974231531-c6227db76b6e", "Into the rainforest", "tall"),
-      photo("photo-1501555088652-021faa106b9b", "Almost at the top"),
-      photo("photo-1464822759023-fed622ff2c3b", "Worth every step"),
+      photo("photo-1439066615861-d1af74d74000", "Calm water first thing in the morning"),
+      photo("photo-1500534314209-a25ddb2bd429", "Hills layered all the way to the volcanoes", "tall"),
+      photo("photo-1501785888041-af3ef285b470", "Out on the boat between the two lakes"),
+      photo("photo-1469474968028-56623f02e42e", "Green hills around the shore"),
     ],
   },
   {

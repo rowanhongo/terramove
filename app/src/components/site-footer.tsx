@@ -47,7 +47,7 @@ export function SiteFooter() {
           <div className="max-w-sm">
             <Logo className="h-20" tone="light" />
             <p className="mt-5 text-sm leading-relaxed text-white/65">
-              Group trips, hikes, camping, certified guides and affordable stays
+              Group trips, hikes, camping, lake trips, certified guides and affordable stays
               across Rwanda. Planned in Kigali by people who love getting out of it.
             </p>
           </div>

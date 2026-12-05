@@ -18,14 +18,14 @@ export const SERVICES: Service[] = [
   {
     id: "group-trips",
     title: "Group Trips, Hikes & Camping",
-    short: "Join a hike or camping weekend, or bring your own crew.",
+    short: "Join a hike, camping trip or lake getaway, or bring your own crew.",
     description:
-      "Hikes, camping weekends, lake getaways and safari days. Join a scheduled trip and meet people on the way, or get us to plan one just for your friends, class, church or team.",
+      "Hikes, camping in and outside Kigali, trips to Rwanda's lakes and safari days. Join a scheduled trip and meet people on the way, or get us to plan one just for your friends, class, church or team.",
     examples: [
       "Sunrise hikes around Kigali",
-      "Camping weekends in Nyungwe and beyond",
-      "Campsite bookings and camping gear rental",
-      "Lake Kivu and Akagera trips",
+      "Camping at spots in and around Kigali and across the country",
+      "Lake trips: Kivu, Muhazi, Burera, Ruhondo and many more",
+      "Akagera safari days",
       "Team retreats and school or club outings",
     ],
     goodFor: "Friends, students, newcomers to Rwanda, teams",
@@ -35,12 +35,12 @@ export const SERVICES: Service[] = [
   {
     id: "guides",
     title: "Certified Guides & City Tours",
-    short: "A certified local guide for a few hours or your whole trip.",
+    short: "An all-purpose certified guide for a few hours or your whole trip.",
     description:
-      "Our guides are certified and grew up here. Book a half-day Kigali tour, a full-day cultural route, or a guide who travels with you for the week.",
+      "Our guides are certified, grew up here and are all-purpose: the same guide can lead a hike, a camping trip, a lake day or a city tour. Book one for half a day or for your whole trip.",
     examples: [
       "Kigali city tours: history, markets, food and art",
-      "Guides for Nyungwe, Akagera and Volcanoes visits",
+      "Guides for hikes, camping, lake trips and park visits",
       "Private tours for families and visitors",
       "Multi-day guided itineraries",
     ],
