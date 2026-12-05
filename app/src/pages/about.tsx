@@ -2,29 +2,27 @@ import { Link } from "react-router-dom";
 import { AppShell } from "@/components/app-shell";
 import { PageHero } from "@/components/marketing/page-hero";
 import { Section } from "@/components/marketing/section";
-import { StatRow } from "@/components/marketing/stat-row";
 import { Button } from "@/components/ui/button";
-import { STATS } from "@/lib/content";
 
 const HERO_IMG =
-  "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1920&h=1080&q=80";
+  "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&h=1080&q=80";
 
 const VALUES = [
   {
-    title: "Local at heart",
-    body: "Every guide, host, and driver is Rwandan — sharing their home, not performing it.",
+    title: "Good company first",
+    body: "The views are great, but the people make the trip. We keep groups friendly, mixed and welcoming, whether you come with ten friends or on your own.",
   },
   {
-    title: "Tread lightly",
-    body: "We cap group sizes and reinvest in conservation so the hills stay unspoiled.",
+    title: "Affordable on purpose",
+    body: "Seeing your own country shouldn't be a luxury. We share transport, camp where it makes sense and keep our prices honest.",
   },
   {
-    title: "Beyond the checkbox",
-    body: "There's more to Rwanda than a single trek. We show you all of it.",
+    title: "Certified, local guides",
+    body: "Our guides are trained, certified and from here. They know the trails, the history and the best place to stop for brochettes.",
   },
   {
-    title: "Radically honest",
-    body: "Flat pricing, no hidden fees, and free cancellation. The price you see is what you pay.",
+    title: "We sort the boring bits",
+    body: "Transport, permits, stays, gear. You shouldn't have to spend a week on logistics to enjoy one weekend.",
   },
 ];
 
@@ -34,61 +32,50 @@ export default function AboutPage() {
       <PageHero
         variant="image"
         image={HERO_IMG}
-        eyebrow="Founded in Kigali, 2021"
-        title="We got tired of the highlight reel,"
-        accent="so we started ignoring it."
-        description="TerraMove was founded in 2021 by Rwandans who were tired of watching their country undersold to the world. We knew there was infinitely more to Rwanda than a single checkbox experience — and we set out to prove it."
+        eyebrow="About TerraMove"
+        title="We think weekends in Rwanda"
+        accent="are too good to waste."
+        description="TerraMove Tours is a small Kigali team that plans group trips, hikes, camping weekends and city tours, for locals and visitors alike."
       />
 
-      {/* Mission */}
       <Section tone="cream" className="section-y">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <p className="eyebrow">The mission</p>
+            <p className="eyebrow">Our story</p>
             <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-ink sm:text-4xl">
-              Every itinerary starts with someone who grew up on these hills,{" "}
-              <span className="text-brand">not a script</span>.
+              It started with friends asking,{" "}
+              <span className="text-brand">"where are we going next?"</span>
             </h2>
             <p className="mt-5 leading-relaxed text-ink/65">
-              From the misty volcanoes of the north to the shimmering shores of
-              Lake Kivu, from Kigali's clean, buzzing streets to the ancient
-              canopy of Nyungwe — we curate experiences that go far beyond the
-              guidebook, powered by the people who know these hills best.
+              Rwanda has volcanoes, rainforest, a huge lake and a capital full of
+              stories, all a few hours apart. Most people living here still
+              haven't seen half of it, because organising a trip is a hassle.
             </p>
             <p className="mt-4 leading-relaxed text-ink/65">
-              Every booking supports local guides, hosts, and conservation
-              efforts — so travel here gives back as much as it gives you.
+              So we started organising them. Today we run regular group hikes
+              and camping weekends, connect visitors with certified guides, and
+              take care of stays and transport for anyone who asks. Same idea as
+              day one: make it easy to go, and make sure it's fun when you get
+              there.
             </p>
-            <Button asChild variant="primary" size="lg" className="mt-8">
-              <Link to="/adventures">Explore our experiences</Link>
-            </Button>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button asChild variant="primary" size="lg">
+                <Link to="/trips">Join a trip</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <Link to="/book">Plan something with us</Link>
+              </Button>
+            </div>
           </div>
 
-          <div className="space-y-5 lg:pt-2">
+          <div className="space-y-6 lg:pt-2">
             {VALUES.map(({ title, body }) => (
-              <div key={title} className="border-l-2 border-brand pl-4">
-                <h3 className="font-display text-lg font-bold text-ink">
-                  {title}
-                </h3>
-                <p className="mt-1 text-sm leading-relaxed text-ink/60">
-                  {body}
-                </p>
+              <div key={title} className="border-l-2 border-brand pl-5">
+                <h3 className="font-display text-lg font-bold text-ink">{title}</h3>
+                <p className="mt-1 leading-relaxed text-ink/60">{body}</p>
               </div>
             ))}
           </div>
-        </div>
-      </Section>
-
-      {/* Numbers on forest band */}
-      <Section tone="forest" className="section-y">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow-gold">Since 2021</p>
-          <h2 className="mt-3 font-display text-3xl font-bold text-white sm:text-4xl">
-            The numbers, so far
-          </h2>
-        </div>
-        <div className="mt-10">
-          <StatRow stats={STATS} />
         </div>
       </Section>
     </AppShell>

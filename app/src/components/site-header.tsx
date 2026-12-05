@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { Heart, Menu, Search, User } from "lucide-react";
+import { Instagram, Menu } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
+import { WhatsAppIcon } from "@/components/icons/whatsapp";
 import { NAV_ITEMS } from "@/lib/nav";
+import { SITE } from "@/lib/site";
 import { useBreakpoint } from "@/hooks/use-breakpoint";
 import { cn } from "@/lib/utils";
 
@@ -22,12 +24,10 @@ export function SiteHeader({ overHero = false, scrollRef }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
 
-  // Close the mobile drawer whenever the route changes.
   useEffect(() => setMenuOpen(false), [pathname]);
 
-  // Non-hero pages have no transparent state to reveal — they're always glass.
-  // Hero pages fade from transparent to glass once the hero scrolls by, but
-  // the bar itself never hides — it stays fixed/sticky through the whole scroll.
+  // Hero pages fade from transparent to glass once the hero scrolls by;
+  // other pages are always glass.
   useEffect(() => {
     if (!overHero) {
       setScrolled(true);
@@ -50,7 +50,7 @@ export function SiteHeader({ overHero = false, scrollRef }: SiteHeaderProps) {
         "z-50 w-full transition-[background-color,box-shadow] duration-300",
         overHero ? "fixed inset-x-0 top-0" : "sticky top-0",
         solid
-          ? "border-b border-white/15 bg-cream/70 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.25)] backdrop-blur-xl backdrop-saturate-150"
+          ? "border-b border-white/15 bg-cream/80 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.25)] backdrop-blur-xl backdrop-saturate-150"
           : "bg-transparent"
       )}
     >
@@ -59,14 +59,12 @@ export function SiteHeader({ overHero = false, scrollRef }: SiteHeaderProps) {
           <Logo tone={solid ? "dark" : "light"} />
         </Link>
 
-        {/* Desktop / tablet: centered nav links with active pill */}
         {!isMobile && (
           <nav className="flex items-center gap-1">
             {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
-                end={item.to === "/"}
                 className={({ isActive }) =>
                   cn(
                     "rounded-full px-3.5 py-2 text-sm font-medium transition-colors lg:px-4",
@@ -84,54 +82,33 @@ export function SiteHeader({ overHero = false, scrollRef }: SiteHeaderProps) {
           </nav>
         )}
 
-        {/* Right cluster */}
         <div className="flex items-center gap-1.5 md:gap-2">
-          {!isMobile && (
-            <>
-              <IconButton solid={solid} label="Search">
-                <Search className="h-[18px] w-[18px]" />
-              </IconButton>
-              <IconButton solid={solid} label="Saved">
-                <Heart className="h-[18px] w-[18px]" />
-              </IconButton>
-              <Button asChild variant="secondary" size="sm" className="ml-1">
-                <Link to="/signin">
-                  <User className="h-4 w-4" />
-                  Sign in
-                </Link>
-              </Button>
-            </>
-          )}
-
+          <Button asChild variant="primary" size="sm">
+            <Link to="/book">Book a trip</Link>
+          </Button>
           {isMobile && (
-            <>
-              <Button asChild variant="primary" size="sm">
-                <Link to="/get-started">Get started</Link>
-              </Button>
-              <button
-                type="button"
-                aria-label="Open menu"
-                onClick={() => setMenuOpen(true)}
-                className={cn(
-                  "flex h-10 w-10 items-center justify-center rounded-full transition-colors",
-                  solid
-                    ? "text-ink hover:bg-ink/5"
-                    : "text-white hover:bg-white/10"
-                )}
-              >
-                <Menu className="h-6 w-6" />
-              </button>
-            </>
+            <button
+              type="button"
+              aria-label="Open menu"
+              onClick={() => setMenuOpen(true)}
+              className={cn(
+                "flex h-10 w-10 items-center justify-center rounded-full transition-colors",
+                solid ? "text-ink hover:bg-ink/5" : "text-white hover:bg-white/10"
+              )}
+            >
+              <Menu className="h-6 w-6" />
+            </button>
           )}
         </div>
       </div>
 
-      {/* Mobile slide-in menu */}
       <Sheet open={menuOpen} onOpenChange={setMenuOpen} label="Navigation menu">
         <div className="flex h-full flex-col px-6 pb-8 pt-7">
-          <Logo />
+          <Link to="/">
+            <Logo />
+          </Link>
           <nav className="mt-8 flex flex-col gap-1">
-            {NAV_ITEMS.map((item) => (
+            {[{ label: "Home", to: "/" }, ...NAV_ITEMS].map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
@@ -139,9 +116,7 @@ export function SiteHeader({ overHero = false, scrollRef }: SiteHeaderProps) {
                 className={({ isActive }) =>
                   cn(
                     "rounded-xl px-4 py-3 text-base font-medium transition-colors",
-                    isActive
-                      ? "bg-brand-soft text-brand"
-                      : "text-ink/80 hover:bg-ink/5"
+                    isActive ? "bg-brand-soft text-brand" : "text-ink/80 hover:bg-ink/5"
                   )
                 }
               >
@@ -150,41 +125,26 @@ export function SiteHeader({ overHero = false, scrollRef }: SiteHeaderProps) {
             ))}
           </nav>
           <div className="mt-auto flex flex-col gap-3 pt-8">
-            <Button asChild variant="outline" size="lg">
-              <Link to="/signin">
-                <User className="h-4 w-4" />
-                Sign in
-              </Link>
-            </Button>
             <Button asChild variant="primary" size="lg">
-              <Link to="/get-started">Get started free</Link>
+              <Link to="/book">Book or request a trip</Link>
             </Button>
+            <div className="flex gap-3">
+              <Button asChild variant="outline" size="lg" className="flex-1">
+                <a href={SITE.whatsappCommunity} target="_blank" rel="noreferrer">
+                  <WhatsAppIcon className="h-5 w-5" />
+                  Community
+                </a>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="flex-1">
+                <a href={SITE.instagram} target="_blank" rel="noreferrer">
+                  <Instagram className="h-5 w-5" />
+                  Instagram
+                </a>
+              </Button>
+            </div>
           </div>
         </div>
       </Sheet>
     </header>
-  );
-}
-
-function IconButton({
-  children,
-  label,
-  solid,
-}: {
-  children: React.ReactNode;
-  label: string;
-  solid: boolean;
-}) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      className={cn(
-        "flex h-10 w-10 items-center justify-center rounded-full transition-colors",
-        solid ? "text-ink/70 hover:bg-ink/5 hover:text-ink" : "text-white/85 hover:bg-white/10"
-      )}
-    >
-      {children}
-    </button>
   );
 }

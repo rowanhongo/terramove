@@ -1,27 +1,40 @@
 import { useEffect } from "react";
-import {
-  BrowserRouter,
-  Route,
-  Routes,
-  useLocation,
-} from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import HomePage from "@/pages/home";
-import AdventuresPage from "@/pages/adventures";
-import StayPage from "@/pages/stay";
-import CityToursPage from "@/pages/city-tours";
+import TripsPage from "@/pages/trips";
+import TripPage from "@/pages/trip";
+import ServicesPage from "@/pages/services";
+import BookPage from "@/pages/book";
 import AboutPage from "@/pages/about";
-import ContactPage from "@/pages/contact";
-import { AuthPage } from "@/pages/auth";
 import NotFoundPage from "@/pages/not-found";
 
 /** Scroll to top on every route change (mobile scrolls an inner container). */
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    // Wait a frame so the new page has rendered before scrolling.
+    requestAnimationFrame(() => {
+      const target = hash ? document.getElementById(hash.slice(1)) : null;
+      if (target) {
+        target.scrollIntoView();
+        return;
+      }
+      window.scrollTo(0, 0);
+      document.querySelector("main")?.scrollTo(0, 0);
+    });
+  }, [pathname, hash]);
   return null;
 }
+
+/** Old URLs that may already be shared or indexed, pointed at their new home. */
+const REDIRECTS: Record<string, string> = {
+  "/adventures": "/trips",
+  "/city-tours": "/services#guides",
+  "/stay": "/services#stays",
+  "/contact": "/book",
+  "/signin": "/book",
+  "/get-started": "/book",
+};
 
 export default function App() {
   return (
@@ -29,13 +42,14 @@ export default function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/adventures" element={<AdventuresPage />} />
-        <Route path="/stay" element={<StayPage />} />
-        <Route path="/city-tours" element={<CityToursPage />} />
+        <Route path="/trips" element={<TripsPage />} />
+        <Route path="/trips/:id" element={<TripPage />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/book" element={<BookPage />} />
         <Route path="/about" element={<AboutPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/signin" element={<AuthPage mode="signin" />} />
-        <Route path="/get-started" element={<AuthPage mode="signup" />} />
+        {Object.entries(REDIRECTS).map(([from, to]) => (
+          <Route key={from} path={from} element={<Navigate to={to} replace />} />
+        ))}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
