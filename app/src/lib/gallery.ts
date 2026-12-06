@@ -1,12 +1,8 @@
-import { img } from "@/lib/content";
-
 /**
  * Highlights from past trips, shown on /gallery. Each album is one trip.
  *
- * Nyungwe and Lake Kivu use real trip photos (via own()). The other albums
- * still use stock photos (via photo()). Replace them with your own before launch:
- * drop files in app/public/gallery/<album-id>/ and use paths like
- * "/gallery/lake-kivu-karongi/boat.jpg" for `src`.
+ * Every album uses real trip photos (via own()). To add more, drop files in
+ * app/public/gallery/<album-id>/ and add an own("<album-id>", "<file>", "caption") entry.
  */
 
 export interface GalleryPhoto {
@@ -26,12 +22,6 @@ export interface Album {
   location: string;
   photos: GalleryPhoto[];
 }
-
-const photo = (id: string, caption: string, shape: "wide" | "tall" = "wide"): GalleryPhoto => ({
-  src: shape === "tall" ? img(id, 900, 1200) : img(id, 1200, 800),
-  caption,
-  shape,
-});
 
 /** A real trip photo from app/public/gallery/<album>/<file>. */
 const own = (album: string, file: string, caption: string, shape: "wide" | "tall" = "wide"): GalleryPhoto => ({
@@ -82,10 +72,20 @@ export const ALBUMS: Album[] = [
     title: "Twin Lakes: Burera & Ruhondo",
     location: "Lakes Burera and Ruhondo, Musanze",
     photos: [
-      photo("photo-1439066615861-d1af74d74000", "Calm water first thing in the morning"),
-      photo("photo-1500534314209-a25ddb2bd429", "Hills layered all the way to the volcanoes", "tall"),
-      photo("photo-1501785888041-af3ef285b470", "Out on the boat between the two lakes"),
-      photo("photo-1469474968028-56623f02e42e", "Green hills around the shore"),
+      own("twin-lakes-trip", "01.webp", "Hands in the water on the boat ride"),
+      own("twin-lakes-trip", "03.webp", "Pitching tents by the lake"),
+      own("twin-lakes-trip", "04.webp", "Bus is here, let's go", "tall"),
+      own("twin-lakes-trip", "02.webp", "Glassy water between the hills"),
+      own("twin-lakes-trip", "05.webp", "Waterfall stop on the way"),
+      own("twin-lakes-trip", "06.webp", "Down to the shore"),
+      own("twin-lakes-trip", "10.webp", "Made it to camp", "tall"),
+      own("twin-lakes-trip", "07.webp", "Everyone wanted to touch the lake"),
+      own("twin-lakes-trip", "08.webp", "Sunset over the water", "tall"),
+      own("twin-lakes-trip", "11.webp", "The view from camp"),
+      own("twin-lakes-trip", "12.webp", "Tents up for the night", "tall"),
+      own("twin-lakes-trip", "09.webp", "Boats resting at golden hour"),
+      own("twin-lakes-trip", "13.webp", "Last light over the lake", "tall"),
+      own("twin-lakes-trip", "14.webp", "Around the fire after dark", "tall"),
     ],
   },
   {
@@ -93,9 +93,18 @@ export const ALBUMS: Album[] = [
     title: "Gorilla Trekking",
     location: "Volcanoes National Park",
     photos: [
-      photo("photo-1551632811-561732d1e306", "Setting off on the trek", "tall"),
-      photo("photo-1464822759023-fed622ff2c3b", "The volcanoes up close"),
-      photo("photo-1441974231531-c6227db76b6e", "Through the bamboo forest"),
+      own("volcanoes-gorilla-trekking", "02.webp", "A young gorilla in the undergrowth", "tall"),
+      own("volcanoes-gorilla-trekking", "03.webp", "Face to face with the gorillas"),
+      own("volcanoes-gorilla-trekking", "01.webp", "A mother and her baby", "tall"),
+      own("volcanoes-gorilla-trekking", "05.webp", "Selfie with a gorilla just behind", "tall"),
+      own("volcanoes-gorilla-trekking", "06.webp", "The family crossing a clearing"),
+      own("volcanoes-gorilla-trekking", "07.webp", "Close enough to hear them eat", "tall"),
+      own("volcanoes-gorilla-trekking", "09.webp", "Briefing at the park headquarters in Kinigi", "tall"),
+      own("volcanoes-gorilla-trekking", "10.webp", "Walking sticks ready, about to set off", "tall"),
+      own("volcanoes-gorilla-trekking", "11.webp", "Making friends with the local kids"),
+      own("volcanoes-gorilla-trekking", "12.webp", "All smiles after the trek", "tall"),
+      own("volcanoes-gorilla-trekking", "13.webp", "Celebrating with certificates at the end of the day"),
+      own("volcanoes-gorilla-trekking", "14.webp", "Early start: loading up before dawn"),
     ],
   },
   {
@@ -103,8 +112,19 @@ export const ALBUMS: Album[] = [
     title: "Kigali City Tours",
     location: "Kigali",
     photos: [
-      photo("photo-1579518874869-1ad294d2596f", "Out and about in Kigali"),
-      photo("photo-1469474968028-56623f02e42e", "The city of a thousand hills"),
+      own("kigali-city-tours", "01.webp", "The whole group at the KIGALI sign"),
+      own("kigali-city-tours", "08.webp", "Strolling the car-free zone", "tall"),
+      own("kigali-city-tours", "03.webp", "Kigali Genocide Memorial", "tall"),
+      own("kigali-city-tours", "04.webp", "Sculptures at the memorial"),
+      own("kigali-city-tours", "05.webp", "Colourful fabrics at the market", "tall"),
+      own("kigali-city-tours", "06.webp", "Handmade baskets and crafts", "tall"),
+      own("kigali-city-tours", "07.webp", "Shopping in the market", "tall"),
+      own("kigali-city-tours", "09.webp", "Outside the Kigali Convention Centre", "tall"),
+      own("kigali-city-tours", "02.webp", "Posing at the KIGALI sign"),
+      own("kigali-city-tours", "12.webp", "A gorilla photo stop in town", "tall"),
+      own("kigali-city-tours", "13.webp", "Lunch break with a cold drink", "tall"),
+      own("kigali-city-tours", "10.webp", "Group photo in the shade"),
+      own("kigali-city-tours", "11.webp", "Ending the day with a bike ride"),
     ],
   },
   {
@@ -112,18 +132,40 @@ export const ALBUMS: Album[] = [
     title: "Gorilla Naming Site",
     location: "Kinigi, Musanze",
     photos: [
-      photo("photo-1500534314209-a25ddb2bd429", "Views toward the volcanoes", "tall"),
-      photo("photo-1501555088652-021faa106b9b", "Green hills of Musanze"),
+      own("gorilla-naming-site", "01.webp", "Jumping for joy under the giant gorillas"),
+      own("gorilla-naming-site", "03.webp", "The whole group at the woven hut"),
+      own("gorilla-naming-site", "04.webp", "Selfie with the silverback"),
+      own("gorilla-naming-site", "05.webp", "Sitting in a gorilla's hand"),
+      own("gorilla-naming-site", "09.webp", "Squad pose by the sculptures"),
+      own("gorilla-naming-site", "11.webp", "Walking through the woven arches"),
+      own("gorilla-naming-site", "07.webp", "The elephant sculpture", "tall"),
+      own("gorilla-naming-site", "10.webp", "Inside the traditional hut"),
+      own("gorilla-naming-site", "08.webp", "Gourds and stools inside the hut"),
+      own("gorilla-naming-site", "02.webp", "Two of the famous gorilla statues"),
+      own("gorilla-naming-site", "12.webp", "Taking a break at the hut"),
     ],
   },
   {
     id: "mountain-hikes",
     title: "Mountain Hikes",
-    location: "Rwanda",
+    location: "Mt Kanyinya and hills around Kigali",
     photos: [
-      photo("photo-1551632811-561732d1e306", "On the way up", "tall"),
-      photo("photo-1501555088652-021faa106b9b", "Almost at the top"),
-      photo("photo-1464822759023-fed622ff2c3b", "Worth every step"),
+      own("mountain-hikes", "d01.webp", "Hiking poles out, hills ahead"),
+      own("mountain-hikes", "k01.webp", "Catching our breath at the viewpoint, Mt Kanyinya"),
+      own("mountain-hikes", "d03.webp", "All smiles on the trail"),
+      own("mountain-hikes", "k04.webp", "The suspension bridge on Mt Kanyinya", "tall"),
+      own("mountain-hikes", "d02.webp", "The whole crew on the move"),
+      own("mountain-hikes", "k02.webp", "Picked up some local fans on the way", "tall"),
+      own("mountain-hikes", "k03.webp", "Trail done. Congratulations sign earned", "tall"),
+      own("mountain-hikes", "d04.webp", "Hike buddies"),
+      own("mountain-hikes", "k06.webp", "Crossing the bridge over the forest", "tall"),
+      own("mountain-hikes", "d05.webp", "Single file up the narrow path"),
+      own("mountain-hikes", "k05.webp", "Bridge selfie"),
+      own("mountain-hikes", "k08.webp", "Posing mid-bridge", "tall"),
+      own("mountain-hikes", "d06.webp", "Through the village"),
+      own("mountain-hikes", "k07.webp", "Rest stop under the trees"),
+      own("mountain-hikes", "k09.webp", "Valley views from the trail", "tall"),
+      own("mountain-hikes", "d07.webp", "Nearly there"),
     ],
   },
 ];
