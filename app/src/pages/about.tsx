@@ -3,6 +3,7 @@ import { AppShell } from "@/components/app-shell";
 import { PageHero } from "@/components/marketing/page-hero";
 import { Section } from "@/components/marketing/section";
 import { Button } from "@/components/ui/button";
+import { usePageMeta } from "@/lib/page-meta";
 
 const HERO_IMG =
   "/gallery/lake-kivu-karongi/02.webp";
@@ -27,6 +28,11 @@ const VALUES = [
 ];
 
 export default function AboutPage() {
+  usePageMeta({
+    title: "About us",
+    description: "TerraMove Tours is a small Kigali team that plans group trips, hikes, camping weekends and city tours in Rwanda, for locals and visitors alike.",
+    image: "/gallery/lake-kivu-karongi/02.webp",
+  });
   return (
     <AppShell overHero>
       <PageHero

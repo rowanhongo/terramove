@@ -174,7 +174,7 @@ export const albumById = (id: string | null) => ALBUMS.find((a) => a.id === id);
 
 /**
  * Quotes from people who left feedback AND ticked "you can share this".
- * Copy them over from the Netlify Forms inbox (trip-feedback). The "What
+ * Copy them over from the "Feedback" tab of the TerraMove Google Sheet. The "What
  * people said" section on /gallery only appears once this has entries.
  * Only add real feedback, word for word.
  */

@@ -13,6 +13,7 @@ import { SERVICES, serviceById, type ServiceId } from "@/lib/services";
 import { SITE, telLink, whatsappLink } from "@/lib/site";
 import { formValues, submitForm } from "@/lib/submit";
 import { cn } from "@/lib/utils";
+import { usePageMeta } from "@/lib/page-meta";
 
 type Choice = ServiceId | "other";
 
@@ -31,6 +32,10 @@ const PLACEHOLDER: Record<Choice, string> = {
 };
 
 export default function BookPage() {
+  usePageMeta({
+    title: "Plan a trip",
+    description: "Ask TerraMove Tours to plan your trip in Rwanda: private group trips, guided city tours or stays. Send a request or message us on WhatsApp and we reply within 24 hours.",
+  });
   const [params] = useSearchParams();
   const initial = (serviceById(params.get("service"))?.id ?? "group-trips") as Choice;
   const [choice, setChoice] = useState<Choice>(initial);

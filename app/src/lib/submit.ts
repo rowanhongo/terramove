@@ -1,10 +1,11 @@
+import { SITE } from "@/lib/site";
+
 /**
- * Sends a form to Netlify Forms (the site is hosted on Netlify). Submissions
- * show up under Site → Forms in the Netlify dashboard, where the team can
- * turn on email notifications. The matching hidden forms live in index.html
- * so Netlify detects them at build time.
+ * Sends a form to the TerraMove Google Sheet (via the Apps Script web app in
+ * google-sheets/forms.gs). Each form lands in its own tab: Feedback, Bookings,
+ * Requests.
  *
- * In local dev there is no Netlify, so submissions are logged and succeed.
+ * Until SITE.formsEndpoint is set, local dev just logs the submission.
  */
 export type FormName = "trip-booking" | "trip-request" | "trip-feedback";
 
@@ -12,17 +13,26 @@ export async function submitForm(
   name: FormName,
   data: Record<string, string>
 ): Promise<void> {
-  if (import.meta.env.DEV) {
-    console.info(`[TerraMove] ${name} (dev, not sent)`, data);
-    await new Promise((r) => setTimeout(r, 400));
-    return;
+  const endpoint = SITE.formsEndpoint;
+  if (!endpoint) {
+    if (import.meta.env.DEV) {
+      console.info(`[TerraMove] ${name} (no formsEndpoint set, not sent)`, data);
+      await new Promise((r) => setTimeout(r, 400));
+      return;
+    }
+    throw new Error("SITE.formsEndpoint is not set");
   }
-  const res = await fetch("/", {
+  // Sent as text/plain so the browser doesn't need a CORS preflight, which
+  // Apps Script can't answer. The script parses the JSON itself.
+  const res = await fetch(endpoint, {
     method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ "form-name": name, ...data }).toString(),
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ "form-name": name, ...data }),
   });
-  if (!res.ok) throw new Error(`Form submit failed: ${res.status}`);
+  const result = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+  if (!res.ok || !result?.ok) {
+    throw new Error(`Form submit failed: ${result?.error ?? res.status}`);
+  }
 }
 
 /** Collects a <form>'s fields into a plain string record. */

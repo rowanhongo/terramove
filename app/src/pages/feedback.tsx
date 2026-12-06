@@ -10,6 +10,7 @@ import { Field, Honeypot, Select, Textarea } from "@/components/ui/field";
 import { ALBUMS, albumById } from "@/lib/gallery";
 import { formValues, submitForm } from "@/lib/submit";
 import { cn } from "@/lib/utils";
+import { usePageMeta } from "@/lib/page-meta";
 
 const RATING_WORDS = ["", "Not great", "Okay", "Good", "Really good", "Loved it"];
 
@@ -18,6 +19,10 @@ const RATING_WORDS = ["", "Not great", "Okay", "Good", "Really good", "Loved it"
  * group afterwards and the trip is preselected.
  */
 export default function FeedbackPage() {
+  usePageMeta({
+    title: "Share your feedback",
+    description: "Been on a TerraMove trip? Tell us what you loved and what we can do better.",
+  });
   const [params] = useSearchParams();
   const preset = albumById(params.get("trip"));
   const [rating, setRating] = useState(0);

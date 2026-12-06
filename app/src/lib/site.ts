@@ -12,6 +12,12 @@ export const SITE = {
   /** The same number, formatted for people to read. */
   phoneDisplay: "+250 799 648 368",
   email: "terramovetours@gmail.com",
+  /**
+   * Google Apps Script web app that saves the site's forms (feedback, bookings,
+   * trip requests) into the TerraMove Google Sheet. See google-sheets/forms.gs.
+   */
+  formsEndpoint:
+    "https://script.google.com/macros/s/AKfycbyi7WSqNiwJH4_VshXAMNVIzniONHA4Q6xW7tx4UiDOd6WDQuiC_mxS1PhX69InRLJJ/exec",
   /** How fast the team promises to reply to a booking or request. */
   replyTime: "within 24 hours",
 } as const;

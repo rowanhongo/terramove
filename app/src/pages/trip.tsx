@@ -30,12 +30,22 @@ import {
 import { SITE, whatsappLink } from "@/lib/site";
 import { formValues, submitForm } from "@/lib/submit";
 import { useTrips } from "@/lib/trips-store";
+import { usePageMeta } from "@/lib/page-meta";
 import NotFoundPage from "@/pages/not-found";
 
 export default function TripPage() {
   const { id } = useParams();
   const { trips, status } = useTrips();
   const trip = trips.find((t) => t.id === id);
+  usePageMeta(
+    trip
+      ? {
+          title: trip.title,
+          description: `${formatTripDates(trip)} · ${trip.location}. ${trip.summary}`.slice(0, 300),
+          image: trip.image,
+        }
+      : { title: "Page not found", noindex: status !== "loading" }
+  );
   if (!trip) {
     if (status === "loading") {
       return (

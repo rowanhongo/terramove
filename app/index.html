@@ -12,6 +12,38 @@
       content="TerraMove Tours Rwanda: group trips and hikes, camping weekends, certified guides and city tours, and affordable stays. Join an upcoming trip or ask us to plan yours."
     />
     <title>TerraMove Tours · Group trips, hikes and city tours in Rwanda</title>
+    <link rel="canonical" href="https://terramove.netlify.app/" />
+    <!-- Google Search Console ownership check. Keep this, or Search Console loses access. -->
+    <meta name="google-site-verification" content="GBqnR2HPtPCGW4wX1rAZmsTIGx9vq0pfGE12vAYU2PU" />
+    <!-- Share previews (WhatsApp, Instagram, Facebook, X). Pages update these via usePageMeta. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TerraMove Tours" />
+    <meta property="og:title" content="TerraMove Tours · Group trips, hikes and city tours in Rwanda" />
+    <meta
+      property="og:description"
+      content="Group trips and hikes, camping weekends, certified guides and city tours, and affordable stays in Rwanda."
+    />
+    <meta property="og:url" content="https://terramove.netlify.app/" />
+    <meta property="og:image" content="https://terramove.netlify.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TravelAgency",
+        "name": "TerraMove Tours",
+        "url": "https://terramove.netlify.app/",
+        "logo": "https://terramove.netlify.app/logo.webp",
+        "image": "https://terramove.netlify.app/og-image.jpg",
+        "description": "Group trips and hikes, camping weekends, certified guides and city tours, and affordable stays in Rwanda.",
+        "telephone": "+250799648368",
+        "email": "terramovetours@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Kigali", "addressCountry": "RW" },
+        "areaServed": "Rwanda",
+        "sameAs": ["https://www.instagram.com/terramovetours/"]
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,28 +52,6 @@
     />
   </head>
   <body>
-    <!--
-      Netlify Forms detects forms at build time from static HTML, so the React
-      forms are mirrored here. Field names must match src/pages/trip.tsx and
-      src/pages/book.tsx. Submissions appear in the Netlify dashboard → Forms.
-    -->
-    <form name="trip-booking" data-netlify="true" netlify-honeypot="bot-field" hidden>
-      <input name="trip" /><input name="waitlist" /><input name="name" />
-      <input name="phone" /><input name="email" /><input name="seats" />
-      <textarea name="notes"></textarea><input name="bot-field" />
-    </form>
-    <form name="trip-request" data-netlify="true" netlify-honeypot="bot-field" hidden>
-      <input name="service" /><input name="service-choice" /><input name="date" />
-      <input name="group_size" /><textarea name="details"></textarea>
-      <input name="budget" /><input name="name" /><input name="phone" />
-      <input name="email" /><input name="bot-field" />
-    </form>
-    <form name="trip-feedback" data-netlify="true" netlify-honeypot="bot-field" hidden>
-      <input name="trip" /><input name="rating" /><input name="rating-stars" />
-      <textarea name="loved"></textarea><textarea name="improve"></textarea>
-      <input name="recommend" /><input name="name" /><input name="contact" />
-      <input name="can_quote" /><input name="bot-field" />
-    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
