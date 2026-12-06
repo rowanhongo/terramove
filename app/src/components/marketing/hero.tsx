@@ -1,19 +1,48 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CalendarDays } from "lucide-react";
-import { VideoMontage } from "@/components/marketing/video-montage";
 import { Button } from "@/components/ui/button";
 import { upcomingTrips, formatTripDates } from "@/lib/trips";
 
-const HERO_IMG =
-  "/gallery/mountain-hikes/d01.webp";
+// Highlight reel cut from our own trip videos (Lake Kivu, Mt Kanyinya, Nyungwe,
+// gorillas, Twin Lakes, Kigali). Phones get a portrait cut so nothing is cropped away.
+const REEL = {
+  wide: { src: "/video/hero-wide.mp4", poster: "/video/hero-wide.webp" },
+  tall: { src: "/video/hero-tall.mp4", poster: "/video/hero-tall.webp" },
+};
 
-// Hills, water, city, wildlife: the range of what a weekend with us looks like.
-const HERO_CLIPS = [
-  { src: "https://assets.mixkit.co/videos/4028/4028-720.mp4", poster: HERO_IMG },
-  { src: "https://assets.mixkit.co/videos/10990/10990-720.mp4" },
-  { src: "https://assets.mixkit.co/videos/102/102-720.mp4" },
-  { src: "https://assets.mixkit.co/videos/11146/11146-720.mp4" },
-];
+function useMedia(query: string) {
+  const [match, setMatch] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const on = () => setMatch(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, [query]);
+  return match;
+}
+
+function HeroReel() {
+  const reel = useMedia("(orientation: portrait)") ? REEL.tall : REEL.wide;
+  const reduceMotion = useMedia("(prefers-reduced-motion: reduce)");
+
+  if (reduceMotion) {
+    return <img src={reel.poster} alt="" className="h-full w-full object-cover" />;
+  }
+  return (
+    <video
+      key={reel.src}
+      src={reel.src}
+      poster={reel.poster}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="auto"
+      className="pointer-events-none h-full w-full object-cover"
+    />
+  );
+}
 
 /**
  * Home hero. Two clear doors: join a trip that's already planned, or ask us
@@ -26,7 +55,7 @@ export function Hero() {
   return (
     <section className="relative flex min-h-svh flex-col overflow-hidden">
       <div className="absolute inset-0 overflow-hidden">
-        <VideoMontage clips={HERO_CLIPS} className="pointer-events-none" />
+        <HeroReel />
         <div className="absolute inset-0 scrim-t" />
         <div className="absolute inset-0 bg-forest/30" />
       </div>
