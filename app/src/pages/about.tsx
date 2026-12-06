@@ -5,7 +5,7 @@ import { Section } from "@/components/marketing/section";
 import { Button } from "@/components/ui/button";
 
 const HERO_IMG =
-  "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&h=1080&q=80";
+  "/gallery/lake-kivu-karongi/02.webp";
 
 const VALUES = [
   {

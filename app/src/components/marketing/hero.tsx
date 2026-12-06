@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { upcomingTrips, formatTripDates } from "@/lib/trips";
 
 const HERO_IMG =
-  "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1920&h=1280&q=80";
+  "/gallery/mountain-hikes/d01.webp";
 
 // Hills, water, city, wildlife: the range of what a weekend with us looks like.
 const HERO_CLIPS = [

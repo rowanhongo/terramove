@@ -54,7 +54,7 @@ export const TRIPS: Trip[] = [
       "An early start, a steady climb and the whole city waking up below you. We finish with breakfast at the top and you're home before lunch.",
     included: ["Guide and sweeper", "Breakfast at the summit", "Group photos"],
     bring: ["Comfortable shoes", "Water", "A light jacket, it's cold at 5 am"],
-    image: img("photo-1551632811-561732d1e306", 1200, 800),
+    image: "/gallery/mountain-hikes/d02.webp",
   },
   {
     id: "lake-muhazi-camping-weekend",
@@ -77,7 +77,7 @@ export const TRIPS: Trip[] = [
       "Dinner, breakfast and lunch",
     ],
     bring: ["Sleeping bag", "Warm layer for the night", "Hiking shoes", "Headlamp"],
-    image: img("photo-1504280390367-361c6d9f38f4", 1200, 800),
+    image: "/trips/lake-muhazi.webp",
   },
   {
     id: "kigali-city-walk",
@@ -94,7 +94,7 @@ export const TRIPS: Trip[] = [
       "The memorial, Kimironko market, a local lunch, the art galleries and Nyamirambo's evening buzz, with a certified guide who knows the stories behind each stop.",
     included: ["Certified guide", "Lunch", "Moto or car between stops"],
     bring: ["Cash for the market", "Comfortable shoes"],
-    image: img("photo-1579518874869-1ad294d2596f", 1200, 800),
+    image: "/trips/kigali-city.webp",
   },
   {
     id: "akagera-day-safari",
@@ -111,7 +111,7 @@ export const TRIPS: Trip[] = [
       "Elephants, giraffes, hippos and, if we're lucky, lions. A long day on the savanna in a safari vehicle, back in Kigali by evening.",
     included: ["Safari vehicle and driver", "Park entry", "Packed lunch and water"],
     bring: ["Hat and sunscreen", "Binoculars if you have them"],
-    image: img("photo-1516426122078-c23e76319801", 1200, 800),
+    image: img("photo-1516426122078-c23e76319801", 1200, 800) /* stock: no Akagera photos yet */,
   },
   {
     id: "lake-kivu-retreat",
@@ -129,7 +129,7 @@ export const TRIPS: Trip[] = [
       "Slow weekend by the lake: a boat ride to the islands, a swim, games on the beach and a shared guesthouse. Come with friends or come alone and leave with some.",
     included: ["Return transport", "One night's accommodation", "Boat trip", "Dinner and breakfast"],
     bring: ["Swimwear", "Something warm for the evening"],
-    image: img("photo-1470770841072-f978cf4d019e", 1200, 800),
+    image: "/gallery/lake-kivu-karongi/05.webp",
   },
 ];
 

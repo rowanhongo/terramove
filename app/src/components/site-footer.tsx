@@ -3,13 +3,12 @@ import { Instagram, Mail, Phone } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { Img } from "@/components/marketing/img";
 import { WhatsAppIcon } from "@/components/icons/whatsapp";
-import { img } from "@/lib/content";
 import { SITE, telLink, whatsappLink } from "@/lib/site";
 
 const BACKDROP = [
-  { src: img("photo-1551632811-561732d1e306", 700, 900), alt: "" },
-  { src: img("photo-1504280390367-361c6d9f38f4", 700, 900), alt: "" },
-  { src: img("photo-1470770841072-f978cf4d019e", 700, 900), alt: "" },
+  { src: "/gallery/volcanoes-gorilla-trekking/02.webp", alt: "" },
+  { src: "/gallery/twin-lakes-trip/10.webp", alt: "" },
+  { src: "/gallery/mountain-hikes/k08.webp", alt: "" },
 ];
 
 const COLUMNS = [
