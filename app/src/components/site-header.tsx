@@ -19,7 +19,8 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ overHero = false, scrollRef }: SiteHeaderProps) {
   const bp = useBreakpoint();
-  const isMobile = bp === "mobile";
+  // Five links + logo text + Book button only fit from desktop width; tablets get the menu.
+  const isMobile = bp !== "desktop";
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
@@ -65,6 +66,7 @@ export function SiteHeader({ overHero = false, scrollRef }: SiteHeaderProps) {
               <NavLink
                 key={item.to}
                 to={item.to}
+                end={item.to === "/"}
                 className={({ isActive }) =>
                   cn(
                     "rounded-full px-3.5 py-2 text-sm font-medium transition-colors lg:px-4",
@@ -108,7 +110,7 @@ export function SiteHeader({ overHero = false, scrollRef }: SiteHeaderProps) {
             <Logo className="h-14" />
           </Link>
           <nav className="mt-8 flex flex-col gap-1">
-            {[{ label: "Home", to: "/" }, ...NAV_ITEMS].map((item) => (
+            {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}

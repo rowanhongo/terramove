@@ -23,6 +23,7 @@ const COLUMNS = [
   {
     title: "TerraMove",
     links: [
+      { label: "Home", to: "/" },
       { label: "What we do", to: "/services" },
       { label: "Gallery", to: "/gallery" },
       { label: "Leave feedback", to: "/feedback" },
