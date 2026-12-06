@@ -5,8 +5,8 @@
 export const SITE = {
   name: "TerraMove Tours",
   instagram: "https://www.instagram.com/terramovetours/",
-  /** Public community group linked from the Instagram bio. */
-  whatsappCommunity: "https://chat.whatsapp.com/DtejzGBogIZH3OpMPHjDHe",
+  /** Invite link to the TerraMove WhatsApp community group. */
+  whatsappCommunity: "https://chat.whatsapp.com/HMlhiOEldz756XSCk7495T",
   /** WhatsApp and phone, digits only with country code (used for wa.me and tel: links). */
   whatsappNumber: "250799648368",
   /** The same number, formatted for people to read. */
