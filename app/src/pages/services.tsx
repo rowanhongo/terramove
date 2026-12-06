@@ -8,6 +8,7 @@ import { HowItWorks } from "@/components/marketing/how-it-works";
 import { Button } from "@/components/ui/button";
 import { SERVICES } from "@/lib/services";
 import { cn } from "@/lib/utils";
+import { usePageMeta } from "@/lib/page-meta";
 
 const FAQ = [
   {
@@ -29,6 +30,11 @@ const FAQ = [
 ];
 
 export default function ServicesPage() {
+  usePageMeta({
+    title: "What we do",
+    description: "Group trips and hikes, certified guides and Kigali city tours, and affordable stays across Rwanda. Tell us what you need and we plan the rest.",
+    image: "/services/group-trips.webp",
+  });
   return (
     <AppShell>
       <PageHero

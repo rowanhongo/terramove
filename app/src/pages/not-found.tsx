@@ -2,8 +2,10 @@ import { Link } from "react-router-dom";
 import { AppShell } from "@/components/app-shell";
 import { Section } from "@/components/marketing/section";
 import { Button } from "@/components/ui/button";
+import { usePageMeta } from "@/lib/page-meta";
 
 export default function NotFoundPage() {
+  usePageMeta({ title: "Page not found", noindex: true });
   return (
     <AppShell>
       <Section tone="cream" className="flex min-h-[70svh] items-center pt-28">

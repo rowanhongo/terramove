@@ -15,6 +15,7 @@ import { SERVICES } from "@/lib/services";
 import { SITE } from "@/lib/site";
 import { ALBUMS } from "@/lib/gallery";
 import { cn } from "@/lib/utils";
+import { usePageMeta } from "@/lib/page-meta";
 
 // First photo of each album (plus one extra) for the home page strip.
 const highlights = ALBUMS.flatMap((a, ai) =>
@@ -22,6 +23,7 @@ const highlights = ALBUMS.flatMap((a, ai) =>
 ).slice(0, 5);
 
 export default function HomePage() {
+  usePageMeta({});
   const { trips: allTrips, status } = useTrips();
   const trips = upcomingTrips(allTrips).slice(0, 3);
 

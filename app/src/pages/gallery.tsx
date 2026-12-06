@@ -10,8 +10,14 @@ import { Button } from "@/components/ui/button";
 import { ALBUMS, REVIEWS, albumById } from "@/lib/gallery";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { usePageMeta } from "@/lib/page-meta";
 
 export default function GalleryPage() {
+  usePageMeta({
+    title: "Gallery",
+    description: "Photos from real TerraMove trips: gorilla trekking in Volcanoes, Lake Kivu, the Twin Lakes, mountain hikes and Kigali city tours.",
+    image: "/gallery/volcanoes-gorilla-trekking/02.webp",
+  });
   const [params, setParams] = useSearchParams();
   const active = albumById(params.get("album"));
   const [open, setOpen] = useState<number | null>(null);

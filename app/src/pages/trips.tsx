@@ -7,8 +7,13 @@ import { TRIP_TYPE_LABEL, upcomingTrips, type TripType } from "@/lib/trips";
 import { useTrips } from "@/lib/trips-store";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { usePageMeta } from "@/lib/page-meta";
 
 export default function TripsPage() {
+  usePageMeta({
+    title: "Upcoming trips",
+    description: "Join an upcoming TerraMove group trip in Rwanda: sunrise hikes, camping weekends, lake escapes and city tours. See dates, prices and spots left, and book online.",
+  });
   const [params, setParams] = useSearchParams();
   const { trips: allTrips, status } = useTrips();
   const all = upcomingTrips(allTrips);
