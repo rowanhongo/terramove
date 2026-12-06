@@ -1,5 +1,3 @@
-import { img } from "@/lib/content";
-
 /** The three things TerraMove does. Ids are used in /book?service=<id>. */
 export type ServiceId = "group-trips" | "guides" | "stays";
 
@@ -11,6 +9,7 @@ export interface Service {
   examples: string[];
   goodFor: string;
   cta: string;
+  /** Real trip photo, 4:3 crop in public/services/. */
   image: string;
 }
 
@@ -30,7 +29,7 @@ export const SERVICES: Service[] = [
     ],
     goodFor: "Friends, students, newcomers to Rwanda, teams",
     cta: "Plan a group trip",
-    image: img("photo-1501555088652-021faa106b9b", 1200, 900),
+    image: "/services/group-trips.webp",
   },
   {
     id: "guides",
@@ -46,7 +45,7 @@ export const SERVICES: Service[] = [
     ],
     goodFor: "Visitors, families, conference guests, first-timers",
     cta: "Book a guide",
-    image: img("photo-1579518874869-1ad294d2596f", 1200, 900),
+    image: "/services/guides.webp",
   },
   {
     id: "stays",
@@ -62,7 +61,7 @@ export const SERVICES: Service[] = [
     ],
     goodFor: "Anyone who'd rather not spend a week on logistics",
     cta: "Sort my logistics",
-    image: img("photo-1470770841072-f978cf4d019e", 1200, 900),
+    image: "/services/stays.webp",
   },
 ];
 
