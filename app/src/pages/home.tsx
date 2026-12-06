@@ -4,12 +4,13 @@ import { AppShell } from "@/components/app-shell";
 import { Section } from "@/components/marketing/section";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { Hero } from "@/components/marketing/hero";
-import { TripCard } from "@/components/marketing/trip-card";
+import { TripCard, TripCardSkeleton } from "@/components/marketing/trip-card";
 import { Img } from "@/components/marketing/img";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { WhatsAppIcon } from "@/components/icons/whatsapp";
 import { Button } from "@/components/ui/button";
 import { upcomingTrips } from "@/lib/trips";
+import { useTrips } from "@/lib/trips-store";
 import { SERVICES } from "@/lib/services";
 import { SITE } from "@/lib/site";
 import { ALBUMS } from "@/lib/gallery";
@@ -21,7 +22,8 @@ const highlights = ALBUMS.flatMap((a, ai) =>
 ).slice(0, 5);
 
 export default function HomePage() {
-  const trips = upcomingTrips().slice(0, 3);
+  const { trips: allTrips, status } = useTrips();
+  const trips = upcomingTrips(allTrips).slice(0, 3);
 
   return (
     <AppShell overHero>
@@ -36,7 +38,13 @@ export default function HomePage() {
           description="Pick a date, reserve your spot, and we'll message you with everything you need to know."
           action={{ label: "See all trips", to: "/trips" }}
         />
-        {trips.length > 0 ? (
+        {status === "loading" ? (
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <TripCardSkeleton />
+            <TripCardSkeleton />
+            <TripCardSkeleton />
+          </div>
+        ) : trips.length > 0 ? (
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {trips.map((trip) => (
               <TripCard key={trip.id} trip={trip} />

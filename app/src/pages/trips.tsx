@@ -2,14 +2,16 @@ import { Link, useSearchParams } from "react-router-dom";
 import { AppShell } from "@/components/app-shell";
 import { PageHero } from "@/components/marketing/page-hero";
 import { Section } from "@/components/marketing/section";
-import { TripCard } from "@/components/marketing/trip-card";
+import { TripCard, TripCardSkeleton } from "@/components/marketing/trip-card";
 import { TRIP_TYPE_LABEL, upcomingTrips, type TripType } from "@/lib/trips";
+import { useTrips } from "@/lib/trips-store";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export default function TripsPage() {
   const [params, setParams] = useSearchParams();
-  const all = upcomingTrips();
+  const { trips: allTrips, status } = useTrips();
+  const all = upcomingTrips(allTrips);
   const active = params.get("type") as TripType | null;
 
   // Only offer filters for types that actually have trips coming up.
@@ -42,7 +44,21 @@ export default function TripsPage() {
           </div>
         )}
 
-        {trips.length > 0 ? (
+        {status === "loading" ? (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <TripCardSkeleton />
+            <TripCardSkeleton />
+            <TripCardSkeleton />
+          </div>
+        ) : status === "error" ? (
+          <p className="rounded-2xl bg-white p-8 text-center text-ink/60 shadow-card">
+            We couldn't load the trips just now. Please refresh, or{" "}
+            <a href={SITE.whatsappCommunity} className="font-semibold text-brand">
+              ask us on WhatsApp
+            </a>{" "}
+            what's coming up.
+          </p>
+        ) : trips.length > 0 ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {trips.map((trip) => (
               <TripCard key={trip.id} trip={trip} />

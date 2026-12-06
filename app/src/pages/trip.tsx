@@ -20,7 +20,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Field, Honeypot, Select, Textarea } from "@/components/ui/field";
 import {
-  TRIPS,
   TRIP_TYPE_LABEL,
   formatRwf,
   formatTripDates,
@@ -30,15 +29,28 @@ import {
 } from "@/lib/trips";
 import { SITE, whatsappLink } from "@/lib/site";
 import { formValues, submitForm } from "@/lib/submit";
+import { useTrips } from "@/lib/trips-store";
 import NotFoundPage from "@/pages/not-found";
 
 export default function TripPage() {
   const { id } = useParams();
-  const trip = TRIPS.find((t) => t.id === id);
-  if (!trip) return <NotFoundPage />;
+  const { trips, status } = useTrips();
+  const trip = trips.find((t) => t.id === id);
+  if (!trip) {
+    if (status === "loading") {
+      return (
+        <AppShell>
+          <Section tone="cream" className="section-y">
+            <p className="text-center text-ink/60" role="status">Loading trip…</p>
+          </Section>
+        </AppShell>
+      );
+    }
+    return <NotFoundPage />;
+  }
 
   const left = spotsLeft(trip);
-  const bookable = upcomingTrips().some((t) => t.id === trip.id);
+  const bookable = upcomingTrips(trips).some((t) => t.id === trip.id);
 
   return (
     <AppShell>

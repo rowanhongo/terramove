@@ -3,9 +3,10 @@ import { img } from "@/lib/content";
 /**
  * Upcoming group trips people can reserve a spot on.
  *
- * SAMPLE DATA: replace these with the real calendar. Past trips (end date
- * before today) disappear from the site automatically, so old entries can be
- * left in place or deleted whenever.
+ * The real trips live in Supabase and are managed at /admin (see
+ * lib/trips-store.tsx). SAMPLE_TRIPS below is only used when Supabase isn't
+ * configured, e.g. local development without a .env file.
+ * Past trips (end date before today) disappear from the site automatically.
  */
 
 export type TripType = "hike" | "camping" | "city" | "retreat" | "day-trip";
@@ -38,7 +39,7 @@ export interface Trip {
   image: string;
 }
 
-export const TRIPS: Trip[] = [
+export const SAMPLE_TRIPS: Trip[] = [
   {
     id: "mount-kigali-sunrise",
     title: "Mount Kigali Sunrise Hike",
@@ -136,12 +137,69 @@ export const TRIPS: Trip[] = [
 const today = () => new Date().toISOString().slice(0, 10);
 
 /** Trips that haven't finished yet, soonest first. */
-export function upcomingTrips(): Trip[] {
+export function upcomingTrips(trips: Trip[]): Trip[] {
   const now = today();
-  return TRIPS.filter((t) => (t.end ?? t.start) >= now).sort((a, b) =>
+  return trips.filter((t) => (t.end ?? t.start) >= now).sort((a, b) =>
     a.start.localeCompare(b.start)
   );
 }
+
+/** A row of the Supabase `trips` table (see supabase/schema.sql). */
+export interface TripRow {
+  id: string;
+  title: string;
+  type: TripType;
+  start_date: string;
+  end_date: string | null;
+  location: string;
+  meeting_point: string;
+  price_rwf: number;
+  capacity: number;
+  booked: number;
+  level: Trip["level"];
+  summary: string;
+  included: string[];
+  bring: string[];
+  image: string;
+  published: boolean;
+}
+
+export const rowToTrip = (r: TripRow): Trip => ({
+  id: r.id,
+  title: r.title,
+  type: r.type,
+  start: r.start_date,
+  end: r.end_date ?? undefined,
+  location: r.location,
+  meetingPoint: r.meeting_point,
+  priceRwf: r.price_rwf,
+  capacity: r.capacity,
+  booked: r.booked,
+  level: r.level,
+  summary: r.summary,
+  included: r.included ?? [],
+  bring: r.bring ?? [],
+  image: r.image,
+});
+
+export const tripToRow = (t: Trip, published: boolean): TripRow => ({
+  id: t.id,
+  title: t.title,
+  type: t.type,
+  start_date: t.start,
+  end_date: t.end || null,
+  location: t.location,
+  meeting_point: t.meetingPoint,
+  price_rwf: t.priceRwf,
+  capacity: t.capacity,
+  booked: t.booked,
+  level: t.level,
+  summary: t.summary,
+  included: t.included,
+  bring: t.bring,
+  image: t.image,
+  published,
+});
 
 export const spotsLeft = (t: Trip) => Math.max(0, t.capacity - t.booked);
 
