@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { upcomingTrips, formatTripDates } from "@/lib/trips";
+import { useTrips } from "@/lib/trips-store";
 
 // Highlight reel cut from our own trip videos (Lake Kivu, Mt Kanyinya, Nyungwe,
 // gorillas, Twin Lakes, Kigali). Phones get a portrait cut so nothing is cropped away.
@@ -50,7 +51,8 @@ function HeroReel() {
  * concrete, dated reason to click.
  */
 export function Hero() {
-  const next = upcomingTrips().find((t) => t.booked < t.capacity);
+  const { trips } = useTrips();
+  const next = upcomingTrips(trips).find((t) => t.booked < t.capacity);
 
   return (
     <section className="relative flex min-h-svh flex-col overflow-hidden">

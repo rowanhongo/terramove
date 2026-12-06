@@ -14,6 +14,20 @@ import {
 import { whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
+/** Grey placeholder shown while trips load. */
+export function TripCardSkeleton() {
+  return (
+    <div className="flex h-full animate-pulse flex-col overflow-hidden rounded-2xl bg-white shadow-card" aria-hidden="true">
+      <div className="aspect-[16/10] bg-ink/10" />
+      <div className="space-y-3 p-5">
+        <div className="h-5 w-3/4 rounded bg-ink/10" />
+        <div className="h-4 w-1/2 rounded bg-ink/10" />
+        <div className="h-4 w-2/3 rounded bg-ink/10" />
+      </div>
+    </div>
+  );
+}
+
 /** Prefilled WhatsApp message for booking one specific trip. */
 export function tripWhatsappMessage(trip: Trip) {
   return spotsLeft(trip) === 0
